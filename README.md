@@ -9,6 +9,7 @@ Code**, and any agent that reads the `skills/*/SKILL.md` convention.
 | Skill | What it does |
 |-------|--------------|
 | [`html-monolith-refactor`](skills/html-monolith-refactor/SKILL.md) | Splits a single-file HTML frontend (inline CSS/JS, Flask/Jinja-served, no bundler) into ordered static assets without changing behavior. Encodes a step-by-step migration that keeps the app deployable after every commit. |
+| [`flask-monolith-refactor`](skills/flask-monolith-refactor/SKILL.md) | Restructures a single-file Flask backend (giant `app.py`, no blueprints) into `core/` + `services/` + `routes/` with observability first, characterization tests before every move, and zero behavior change. Backend companion to `html-monolith-refactor`. |
 
 ## Install
 
