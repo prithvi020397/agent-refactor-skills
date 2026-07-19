@@ -4,7 +4,7 @@ This file is a **template + one worked example** showing the KPIs you can
 expect from the `html-monolith-refactor` skill. Copy the tables, fill in your
 own numbers after a refactor, and open a PR to add your example.
 
-The point is not虚荣 metrics — it is to prove the skill's guardrails held
+The point is not metrics — it is to prove the skill's guardrails held
 (no regressions, no silent breakage) and to capture *when* the rules had to
 bend.
 
