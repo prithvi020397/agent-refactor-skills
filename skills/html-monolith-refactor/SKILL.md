@@ -81,12 +81,32 @@ step there.
   numbered files IN THE ORIGINAL SOURCE ORDER. Zero logic changes. Load
   with `defer` in order. (Classic deferred scripts share one global scope
   and execute in document order — behaviorally identical to one block.)
+
+  **Two valid forms of this step:**
+  1. *Numbered files now* — if you can identify clean feature boundaries,
+     cut straight into `00-config.js` … `90-main.js`.
+  2. *Single deferred bundle first* — if boundaries are unclear, extract the
+     whole block verbatim to one `app.bundle.js` loaded with `defer`, verify
+     it, then do the numbered split in Step 3. This is the most verifiable
+     verbatim split (one file, one `node --check`) and is explicitly allowed.
+     Either form is acceptable as long as the result is behaviorally identical.
 - **Step 3 — Reorganize.** Move functions into their logical modules.
   Rule: numbered module files may only DEFINE things; every top-level
   executable statement moves to `90-main.js` (single init point). This is
   the only step where hoisting/load-order bugs can appear — smoke test
   thoroughly. As each module takes shape, add a `log()` call at its key
   entry points (see Step 3.5).
+
+  **If the source is feature-tangled** (e.g. canvas, recording, grading, and
+  scenario logic interleaved with no clean seams), do NOT force a semantic
+  split — that requires risky cross-file moves. Instead do a **lossless
+  ordered slice**: cut the block at points where the cumulative brace depth
+  returns to 0 (so each slice is itself syntactically valid), emit files in
+  original order, then verify (a) `node --check` passes on every file and
+  (b) concatenating the slices reproduces the original byte-for-byte. Name
+  the files **generically/ordered** (e.g. `00-config.js`, `20-module.js` …
+  `120-module.js`) rather than *falsely* semantic — the lossless + `node
+  --check` verification, not semantic naming, is the real safety net.
 - **Step 3.5 — Add logging (inline with the refactor, not after).** Add a
   single `log()` helper in `02-utils.js` and emit logs as you migrate each
   module — do NOT add logging upfront (Step 0–2) or defer it to the end.

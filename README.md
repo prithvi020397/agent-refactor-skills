@@ -59,6 +59,12 @@ inline `onclick`), move Jinja-templated code into `/static` (silently served
 un-rendered), and skip cache busting (breaking returning users on deploy).
 This skill encodes the guardrails that prevent all of that.
 
+## Real-world results
+
+See [examples/real-world-results.md](examples/real-world-results.md) for a
+worked example with before/after KPIs (size, complexity, quality/safety) and
+the deviations encountered. Copy the template to document your own refactor.
+
 ## Contributing
 
 New skills and improvements welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
