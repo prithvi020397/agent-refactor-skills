@@ -6,6 +6,7 @@ it in as you go. One row per step. Do not start step N+1 until step N is ✅.
 ## Smoke checklist (define once at Step 0, run after every step)
 
 - [ ] App loads with no NEW console errors (baseline errors listed below)
+- [ ] Logging present where applicable: `log()` helper in `02-utils.js`, `api()` auto-logs every fetch, per-module entry-point logs (set `APP_BOOT.debug = true` locally to see them)
 - [ ] Auth / session flow works
 - [ ] Primary data loads (list the endpoints: ____________)
 - [ ] Media recording + live transcript (if applicable)
@@ -29,9 +30,10 @@ it in as you go. One row per step. Do not start step N+1 until step N is ✅.
 | 0 baseline | | ☐ | | |
 | 1 CSS extracted | | ☐ | | Jinja grep result: |
 | 2 JS split verbatim | | ☐ | | |
-| 3 reorganized | | ☐ | | |
-| 4 api() wrapper (per endpoint) | | ☐ | | |
-| 5 state centralized (per global) | | ☐ | | |
+| 3 reorganized | | ☐ | | | per-module log() entry points added |
+| 3.5 logging added | | ☐ | | | log() in 02-utils.js; api() auto-logs |
+| 4 api() wrapper (per endpoint) | | ☐ | | | each migrated endpoint logs via api() |
+| 5 state centralized (per global) | | ☐ | | | |
 | 6 (optional) handlers | | ☐ | | user opted in? ☐ |
 
 ## Deploy checks

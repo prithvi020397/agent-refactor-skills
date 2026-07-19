@@ -85,9 +85,55 @@ step there.
   Rule: numbered module files may only DEFINE things; every top-level
   executable statement moves to `90-main.js` (single init point). This is
   the only step where hoisting/load-order bugs can appear — smoke test
-  thoroughly.
+  thoroughly. As each module takes shape, add a `log()` call at its key
+  entry points (see Step 3.5).
+- **Step 3.5 — Add logging (inline with the refactor, not after).** Add a
+  single `log()` helper in `02-utils.js` and emit logs as you migrate each
+  module — do NOT add logging upfront (Step 0–2) or defer it to the end.
+  This keeps logs next to the code that owns them and avoids logging code
+  that is about to move.
+
+  Define exactly one helper, debug-gated so it is silent for end users:
+
+  ```js
+  // 02-utils.js
+  function log(...args) {
+    if (window.APP_BOOT && window.APP_BOOT.debug) {
+      console.debug("[loop]", ...args);
+    }
+  }
+  ```
+
+  - **Per-module entry points:** sprinkle `log(...)` at each module's key
+    transitions as you touch it in Step 3 — e.g. `20-scenario.js` logs when
+    a question loads, `30-recording.js` logs mic start/stop + transcribe
+    result, `50-coach.js` logs judge/coaching render. One module per commit,
+    so logs land with the code that owns them.
+  - **Every fetch, automatically:** the `api()` wrapper (Step 4) is the
+    highest-value logging spot. Log `method path status ms` in one place so
+    all network calls are visible without touching call sites:
+
+    ```js
+    // 02-utils.js
+    async function api(path, opts = {}) {
+      const t0 = performance.now();
+      const res = await fetch(path, opts);
+      log(opts.method || "GET", path, res.status, Math.round(performance.now() - t0) + "ms");
+      return res;
+    }
+    ```
+
+  - **Gate it:** logs fire only when `window.APP_BOOT.debug` is true, so
+    production stays silent. Set `APP_BOOT.debug = true` during local
+    testing (see Risk 5 in the plan); remove or leave false before deploy.
+  - **Separate concern:** frontend `log()` is for local debugging only.
+    Durable request history lives on the backend (its `after_request`
+    logger) and the host's log stream — do not build a frontend logging
+    pipeline.
 - **Step 4 — Fetch wrapper.** Add one `api(path, opts)` helper in
-  `02-utils.js`. Migrate call sites ONE ENDPOINT AT A TIME, one commit each.
+  `02-utils.js` (with the auto-log from Step 3.5). Migrate call sites ONE
+  ENDPOINT AT A TIME, one commit each. Because `api()` logs centrally, every
+  migrated endpoint gains visibility for free.
 - **Step 5 — Centralize state.** Move magic globals into `App.state`.
   Keep old names alive during migration via aliases:
 
@@ -120,6 +166,11 @@ step there.
 5. **Media/permission flows** — getUserMedia/MediaRecorder behave
    differently off HTTPS. Test on the deployed HTTPS URL, not just
    localhost.
+6. **Logging is silent by default.** The `log()` helper (Step 3.5) is
+   gated behind `window.APP_BOOT.debug`. If you add logs but forget to set
+   `APP_BOOT.debug = true` locally, you will see nothing — that is intended,
+   not a bug. Never make `log()` always-on in production; it is a local
+   debugging aid, not telemetry.
 
 ## Verification (after EVERY step)
 
