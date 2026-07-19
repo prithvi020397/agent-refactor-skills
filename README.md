@@ -62,9 +62,10 @@ This skill encodes the guardrails that prevent all of that.
 
 ## Real-world results
 
-See [examples/real-world-results.md](examples/real-world-results.md) for a
-worked example with before/after KPIs (size, complexity, quality/safety) and
-the deviations encountered. Copy the template to document your own refactor.
+See [examples/html-monolith-refactor.md](examples/html-monolith-refactor.md)
+for a worked example with before/after KPIs (size, complexity, quality/safety)
+and the deviations encountered. One file per skill — copy the template to
+document your own refactor.
 
 ## Contributing
 
